@@ -21,6 +21,10 @@ typedef struct {
 			if (xs.capacity == 0) xs.capacity = 64;\
 			else xs.capacity *= 2;\
 			xs.items = realloc(xs.items, xs.capacity*sizeof(*xs.items));\
+			if (xs.items == NULL) {\
+				printf("Failed to reallocate DString!!");\
+				exit(EXIT_FAILURE);\
+			}\
 		}\
 		xs.items[xs.count++] = x;\
 	} while(0)
